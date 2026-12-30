@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>คำถามเล็ก ๆ ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ivory: #fffaf8;
+      --bg-blush: #ffeef4;
+      --bg-peach: #fff0e8;
+      --bg-lilac: #f7edf8;
+      --ink-title: #4d353c;
+      --ink-body: #7c5f67;
+      --ink-soft: #a1828b;
+      --rose-accent: #e57a9c;
+      --rose-deep: #d65c87;
+      --peach-accent: #f6b0a3;
+      --card-bg: rgba(255, 255, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      min-height: 100dvh;
+      font-family: 'Prompt', 'Mali', sans-serif;
+      color: var(--ink-title);
+      overflow-x: hidden;
+      background-color: var(--bg-ivory);
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px 32px;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(255, 214, 229, 0.72) 0%, rgba(255, 214, 229, 0) 48%),
+        radial-gradient(circle at 86% 18%, rgba(255, 226, 210, 0.72) 0%, rgba(255, 226, 210, 0) 50%),
+        radial-gradient(circle at 78% 84%, rgba(242, 220, 247, 0.68) 0%, rgba(242, 220, 247, 0) 52%),
+        radial-gradient(circle at 18% 82%, rgba(255, 229, 238, 0.75) 0%, rgba(255, 229, 238, 0) 48%),
+        linear-gradient(145deg, var(--bg-ivory) 0%, var(--bg-blush) 38%, var(--bg-peach) 72%, var(--bg-lilac) 100%);
+      background-size: 140% 140%;
+      animation: meshDrift 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes meshDrift {
+      0% {
+        background-position: 0% 0%;
+      }
+      50% {
+        background-position: 60% 40%;
+      }
+      100% {
+        background-position: 100% 100%;
+      }
+    }
+
+    /* Ambient floating hearts layer */
+    .ambient-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ambient-heart {
+      position: absolute;
+      bottom: -40px;
+      color: #f3a6bf;
+      opacity: 0;
+      user-select: none;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.42;
+      }
+      55% {
+        transform: translateY(-52vh) translateX(18px) rotate(12deg) scale(1);
+        opacity: 0.34;
+      }
+      85% {
+        opacity: 0.18;
+      }
+      100% {
+        transform: translateY(-108vh) translateX(-16px) rotate(-10deg) scale(1.08);
+        opacity: 0;
+      }
+    }
+
+    /* Burst canvas */
+    #heartCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .app-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 470px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* Main glass-pearl card */
+    .card {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 250, 252, 0.88) 55%, rgba(255, 245, 248, 0.9) 100%);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border-radius: 34px;
+      padding: 36px 26px 32px;
+      text-align: center;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 26px 60px -18px rgba(214, 118, 152, 0.24),
+        0 12px 30px -12px rgba(242, 168, 148, 0.2),
+        0 4px 14px rgba(182, 134, 184, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      overflow: hidden;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 34px;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(255, 206, 224, 0.55), rgba(255, 255, 255, 0.85), rgba(255, 214, 196, 0.55), rgba(235, 210, 242, 0.5));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .card-view {
+      position: relative;
+      z-index: 1;
+      transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-view.hidden {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+
+    .card-view.fade-in {
+      animation: viewEnter 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes viewEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Blended pill badge */
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: #a95271;
+      background: linear-gradient(120deg, rgba(255, 232, 240, 0.92) 0%, rgba(255, 236, 228, 0.9) 55%, rgba(246, 229, 248, 0.9) 100%);
+      border: 1px solid rgba(255, 207, 224, 0.65);
+      box-shadow: 0 6px 16px -8px rgba(214, 118, 152, 0.35);
+      margin-bottom: 18px;
+    }
+
+    /* Mascot stage with feathered peach-blush halo */
+    .mascot-stage {
+      position: relative;
+      width: 170px;
+      height: 158px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mascot-halo {
+      position: absolute;
+      width: 158px;
+      height: 158px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 38% 36%, rgba(255, 219, 206, 0.68) 0%, rgba(255, 219, 206, 0) 62%),
+        radial-gradient(circle at 64% 62%, rgba(255, 198, 221, 0.66) 0%, rgba(255, 198, 221, 0) 64%),
+        radial-gradient(circle at 50% 50%, rgba(255, 239, 244, 0.85) 0%, rgba(255, 239, 244, 0) 74%);
+      filter: blur(10px);
+      animation: haloBreath 4.2s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes haloBreath {
+      from {
+        transform: scale(0.95);
+        opacity: 0.82;
+      }
+      to {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+    }
+
+    .mascot-svg {
+      position: relative;
+      z-index: 1;
+      width: 150px;
+      height: 150px;
+      overflow: visible;
+      filter: drop-shadow(0 10px 18px rgba(214, 120, 154, 0.18));
+      animation: gentleBob 3.4s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .mascot-svg.shy-wiggle {
+      animation: shyWiggle 0.55s ease-in-out;
+    }
+
+    @keyframes shyWiggle {
+      0% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-6deg) scale(1.03); }
+      40% { transform: rotate(6deg) scale(1.04); }
+      60% { transform: rotate(-4deg) scale(1.02); }
+      80% { transform: rotate(3deg) scale(1.01); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .mascot-heart-float {
+      animation: heartPulse 1.8s ease-in-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.16) translateY(-2px); }
+    }
+
+    /* Typography */
+    .headline {
+      font-family: 'Prompt', 'Mali', sans-serif;
+      font-size: clamp(1.52rem, 5.8vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink-title);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .headline .heart-grad {
+      display: inline-block;
+      background: linear-gradient(135deg, #f39a8e 0%, #ea78a0 52%, #cb6db0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 700;
+      margin-left: 2px;
+      animation: heartPulse 2s ease-in-out infinite;
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: var(--ink-body);
+      font-weight: 400;
+      max-width: 360px;
+      margin: 0 auto 24px;
+    }
+
+    /* Interactive Button Arena */
+    .button-arena {
+      position: relative;
+      width: 100%;
+      height: 138px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255, 245, 248, 0.55) 0%, rgba(255, 238, 243, 0.32) 100%);
+      border: 1px dashed rgba(235, 186, 204, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .btn-row {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px;
+    }
+
+    /* Luminous Accept Button */
+    .btn-yes {
+      position: relative;
+      z-index: 2;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-family: 'Prompt', 'Mali', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      background: linear-gradient(110deg, #f7a296 0%, #ee78a0 38%, #df6595 66%, #e78ab8 100%);
+      background-size: 220% 220%;
+      animation: silkyGradient 5.2s ease-in-out infinite;
+      box-shadow:
+        0 12px 26px -8px rgba(223, 101, 149, 0.52),
+        0 5px 14px -4px rgba(247, 162, 150, 0.44),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+      transform: scale(var(--yes-scale, 1));
+    }
+
+    @keyframes silkyGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .btn-yes::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -60%;
+      width: 48%;
+      height: 180%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.36) 50%, rgba(255, 255, 255, 0) 100%);
+      transform: rotate(22deg);
+      animation: sheenSweep 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sheenSweep {
+      0%, 55% { left: -60%; }
+      100% { left: 135%; }
+    }
+
+    .btn-yes:hover {
+      box-shadow:
+        0 16px 32px -8px rgba(223, 101, 149, 0.6),
+        0 6px 18px -4px rgba(247, 162, 150, 0.5),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+      transform: scale(calc(var(--yes-scale, 1) * 1.04));
+    }
+
+    .btn-yes:active {
+      transform: scale(calc(var(--yes-scale, 1) * 0.96));
+    }
+
+    /* Frosted Pearl-Blush Runaway Button */
+    .btn-no {
+      position: relative;
+      z-index: 3;
+      border: 1.5px solid rgba(235, 198, 212, 0.85);
+      outline: none;
+      cursor: pointer;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: 'Prompt', 'Mali', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #8f6c78;
+      white-space: nowrap;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 241, 246, 0.86) 100%);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow:
+        0 6px 16px -6px rgba(182, 130, 148, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition:
+        left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.24s ease,
+        background-color 0.2s ease;
+      transform: scale(var(--no-scale, 1));
+      transform-origin: center center;
+      touch-action: manipulation;
+    }
+
+    .btn-no.dodging {
+      position: absolute;
+      margin: 0;
+    }
+
+    /* Harmonized berry-rose gradient teaser text */
+    .teaser-wrap {
+      min-height: 28px;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .teaser-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: linear-gradient(110deg, #df6f6f 0%, #c95682 55%, #a85595 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .teaser-text.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Success Card specifics */
+    .success-stage {
+      width: 190px;
+      height: 170px;
+      margin: 0 auto 10px;
+    }
+
+    .success-svg {
+      width: 174px;
+      height: 164px;
+    }
+
+    .invite-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 20px auto 16px;
+      padding: 14px 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 240, 245, 0.95) 0%, rgba(255, 243, 236, 0.92) 55%, rgba(248, 237, 250, 0.92) 100%);
+      border: 1px solid rgba(244, 200, 216, 0.72);
+      box-shadow: 0 10px 24px -14px rgba(214, 118, 152, 0.32);
+      text-align: left;
+      max-width: 350px;
+    }
+
+    .invite-mini-svg {
+      flex-shrink: 0;
+      width: 62px;
+      height: 62px;
+    }
+
+    .invite-copy strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #6b3f4c;
+      line-height: 1.45;
+    }
+
+    .invite-copy span {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #c45b82;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 198, 214, 0.65);
+    }
+
+    .success-caption {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    .success-clickable {
+      cursor: pointer;
+    }
+
+    /* Tap-to-pop hearts */
+    .pop-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 30;
+      font-size: 20px;
+      user-select: none;
+      animation: popRise 0.9s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+
+    @keyframes popRise {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% - 76px)) scale(1.25) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* Discreet reset button below card */
+    .reset-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: 'Prompt', 'Mali', sans-serif;
+      font-size: 0.84rem;
+      color: #9e7d88;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .reset-link:hover {
+      color: #774e5c;
+      background: rgba(255, 255, 255, 0.55);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 420px) {
+      .card {
+        padding: 30px 18px 26px;
+        border-radius: 28px;
+      }
+      .button-arena {
+        height: 146px;
+      }
+      .btn-row {
+        gap: 10px;
+        padding: 12px;
+      }
+      .btn-yes {
+        padding: 13px 22px;
+        font-size: 0.95rem;
+      }
+      .btn-no {
+        padding: 10px 16px;
+        font-size: 0.86rem;
+      }
+      .invite-box {
+        padding: 12px 14px;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-hearts" id="ambientHearts" aria-hidden="true"></div>
+  <canvas id="heartCanvas" aria-hidden="true"></canvas>
+
+  <main class="app-wrap">
+    <section class="card" id="mainCard">
+      <!-- ASK VIEW -->
+      <div class="card-view" id="askView">
+        <div class="pill-badge">คำถามเล็ก ๆ จากรุ่นน้อง</div>
+
+        <div class="mascot-stage">
+          <div class="mascot-halo"></div>
+          <!-- Ask Bunny-Hood Mascot -->
+          <svg class="mascot-svg" id="askMascot" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="น้องกระต่ายน้อยเขินอาย">
+            <defs>
+              <linearGradient id="hoodPink1" x1="40" y1="30" x2="140" y2="155" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffd0df" />
+                <stop offset="100%" stop-color="#f2a2bc" />
+              </linearGradient>
+              <linearGradient id="innerEar1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffeff4" />
+                <stop offset="100%" stop-color="#f9c2d4" />
+              </linearGradient>
+              <linearGradient id="heartMini1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff9ebb" />
+                <stop offset="100%" stop-color="#e96f98" />
+              </linearGradient>
+            </defs>
+            <!-- Soft ground shadow -->
+            <ellipse cx="90" cy="158" rx="44" ry="8" fill="#f3cad8" opacity="0.55" />
+            <!-- Left floppy ear -->
+            <path d="M52 72 C34 66, 20 82, 23 108 C25 123, 35 129, 44 123 C51 118, 55 100, 56 86 Z" fill="url(#hoodPink1)" stroke="#6d4752" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M44 82 C36 85, 31 99, 34 112 C36 117, 42 115, 45 108 C47 101, 47 89, 44 82 Z" fill="url(#innerEar1)" opacity="0.85" />
+            <!-- Right perked ear -->
+            <path d="M116 58 C124 34, 142 16, 154 22 C164 28, 156 54, 134 74 Z" fill="url(#hoodPink1)" stroke="#6d4752" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M124 59 C130 42, 143 29, 149 32 C153 35, 146 53, 131 66 Z" fill="url(#innerEar1)" opacity="0.9" />
+            <!-- Tiny bow at ear base -->
+            <g transform="translate(115, 58) rotate(24)">
+              <ellipse cx="-6" cy="0" rx="5.5" ry="3.8" fill="#fff5f8" stroke="#6d4752" stroke-width="2.4" />
+              <ellipse cx="6" cy="0" rx="5.5" ry="3.8" fill="#fff5f8" stroke="#6d4752" stroke-width="2.4" />
+              <circle cx="0" cy="0" r="2.6" fill="#ff9ebb" stroke="#6d4752" stroke-width="2" />
+            </g>
+            <!-- Lower cozy swaddle body -->
+            <path d="M58 118 C58 144, 70 156, 90 156 C110 156, 122 144, 122 118 Z" fill="url(#hoodPink1)" stroke="#6d4752" stroke-width="3.4" stroke-linejoin="round" />
+            <!-- Ribbon tie on body -->
+            <path d="M90 129 C84 122, 76 125, 79 131 C82 135, 88 132, 90 129 Z" fill="#fff3f7" stroke="#6d4752" stroke-width="2.3" stroke-linejoin="round" />
+            <path d="M90 129 C96 122, 104 125, 101 131 C98 135, 92 132, 90 129 Z" fill="#fff3f7" stroke="#6d4752" stroke-width="2.3" stroke-linejoin="round" />
+            <path d="M88 131 L82 142 M92 131 L98 142" stroke="#6d4752" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="90" cy="129.5" r="3" fill="#ff9ebb" stroke="#6d4752" stroke-width="2" />
+            <!-- Main round hood -->
+            <ellipse cx="90" cy="86" rx="44" ry="42" fill="url(#hoodPink1)" stroke="#6d4752" stroke-width="3.4" />
+            <!-- Face oval opening -->
+            <ellipse cx="90" cy="91" rx="31" ry="27" fill="#fff9f6" stroke="#6d4752" stroke-width="3" />
+            <!-- Blush cheeks -->
+            <ellipse cx="70" cy="99" rx="7.5" ry="4.5" fill="#ffb8cc" opacity="0.72" />
+            <ellipse cx="110" cy="99" rx="7.5" ry="4.5" fill="#ffb8cc" opacity="0.72" />
+            <!-- Eyes -->
+            <ellipse cx="75" cy="90" rx="4.4" ry="5.2" fill="#4f333b" />
+            <ellipse cx="105" cy="90" rx="4.4" ry="5.2" fill="#4f333b" />
+            <circle cx="76.5" cy="88" r="1.7" fill="#ffffff" />
+            <circle cx="106.5" cy="88" r="1.7" fill="#ffffff" />
+            <circle cx="74" cy="92" r="0.8" fill="#ffffff" opacity="0.8" />
+            <circle cx="104" cy="92" r="0.8" fill="#ffffff" opacity="0.8" />
+            <!-- Cute nose and smiling mouth -->
+            <ellipse cx="90" cy="96.5" rx="2.6" ry="1.8" fill="#f08ea9" />
+            <path d="M84 101.5 Q90 107 96 101.5" stroke="#6d4752" stroke-width="2.6" stroke-linecap="round" fill="none" />
+            <!-- Little shy paw -->
+            <circle cx="108" cy="112" r="8.5" fill="#fff9f6" stroke="#6d4752" stroke-width="2.8" />
+            <!-- Floating mini heart -->
+            <g class="mascot-heart-float">
+              <path d="M138 89 C138 85, 132 83, 130 87 C128 83, 122 85, 122 89 C122 94, 130 99, 130 99 C130 99, 138 94, 138 89 Z" fill="url(#heartMini1)" stroke="#ffffff" stroke-width="1.6" />
+            </g>
+          </svg>
+        </div>
+
+        <h1 class="headline">หนูขอจีบพี่ด้ายม้ายย <span class="heart-grad">♡</span></h1>
+        <p class="subtitle">
+          ไม่ได้อยากรีบร้อน แต่อยากค่อย ๆ ทำความรู้จักพี่ให้มากขึ้น<br />
+          ถ้าพี่โอเค หนูจะตั้งใจทำให้ทุกวันมีรอยยิ้มนะ
+        </p>
+
+        <div class="button-arena" id="buttonArena">
+          <div class="btn-row" id="btnRow">
+            <button type="button" class="btn-yes" id="yesBtn">ให้จีบ ให้จีบกะดะะ</button>
+            <button type="button" class="btn-no" id="noBtn">ไม่ให้จีบ</button>
+          </div>
+        </div>
+
+        <div class="teaser-wrap">
+          <p class="teaser-text" id="teaserText" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- SUCCESS VIEW -->
+      <div class="card-view hidden success-clickable" id="successView" title="แตะเพื่อปล่อยหัวใจเพิ่มได้นะ">
+        <div class="pill-badge">ดีใจที่สุดเลย</div>
+
+        <div class="mascot-stage success-stage">
+          <div class="mascot-halo"></div>
+          <!-- Happy Success Bunny-Hood Mascot with curved 'love' label -->
+          <svg class="mascot-svg success-svg" viewBox="0 0 200 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="น้องกระต่ายน้อยดีใจสุด ๆ">
+            <defs>
+              <linearGradient id="hoodPink2" x1="50" y1="45" x2="150" y2="165" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffd4e3" />
+                <stop offset="100%" stop-color="#f19cb9" />
+              </linearGradient>
+              <linearGradient id="innerEar2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff2f6" />
+                <stop offset="100%" stop-color="#f9c2d4" />
+              </linearGradient>
+              <linearGradient id="bigHeart2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffad9e" />
+                <stop offset="50%" stop-color="#f47da5" />
+                <stop offset="100%" stop-color="#da69a6" />
+              </linearGradient>
+              <path id="loveArc" d="M44 50 Q100 16 156 50" />
+            </defs>
+            <!-- Curved 'love' SVG label -->
+            <text fill="#df6e98" font-family="Mali, Prompt, sans-serif" font-size="18" font-weight="700" letter-spacing="3">
+              <textPath href="#loveArc" startOffset="50%" text-anchor="middle">♡ love ♡</textPath>
+            </text>
+            <!-- Ground shadow -->
+            <ellipse cx="100" cy="166" rx="48" ry="8.5" fill="#f3cad8" opacity="0.58" />
+            <!-- Happy lifted ears -->
+            <path d="M68 68 C52 44, 42 29, 52 24 C63 20, 76 42, 84 64 Z" fill="url(#hoodPink2)" stroke="#6d4752" stroke-width="3.3" stroke-linejoin="round" />
+            <path d="M66 60 C56 44, 51 34, 56 32 C61 30, 71 45, 76 58 Z" fill="url(#innerEar2)" />
+            <path d="M132 68 C148 44, 158 29, 148 24 C137 20, 124 42, 116 64 Z" fill="url(#hoodPink2)" stroke="#6d4752" stroke-width="3.3" stroke-linejoin="round" />
+            <path d="M134 60 C144 44, 149 34, 144 32 C139 30, 129 45, 124 58 Z" fill="url(#innerEar2)" />
+            <!-- Body -->
+            <path d="M66 122 C66 150, 79 164, 100 164 C121 164, 134 150, 134 122 Z" fill="url(#hoodPink2)" stroke="#6d4752" stroke-width="3.3" stroke-linejoin="round" />
+            <!-- Head hood -->
+            <ellipse cx="100" cy="94" rx="45" ry="41" fill="url(#hoodPink2)" stroke="#6d4752" stroke-width="3.3" />
+            <!-- Face opening -->
+            <ellipse cx="100" cy="98" rx="32" ry="27" fill="#fff9f6" stroke="#6d4752" stroke-width="2.9" />
+            <!-- Extra rosy blush -->
+            <ellipse cx="78" cy="105" rx="8.5" ry="5" fill="#ffabc4" opacity="0.82" />
+            <ellipse cx="122" cy="105" rx="8.5" ry="5" fill="#ffabc4" opacity="0.82" />
+            <!-- Joyful curved eyes -->
+            <path d="M78 96 Q84 88 90 96" stroke="#4f333b" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <path d="M110 96 Q116 88 122 96" stroke="#4f333b" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <!-- Happy open smile -->
+            <ellipse cx="100" cy="102" rx="2.5" ry="1.8" fill="#f08ea9" />
+            <path d="M92 106 Q100 116 108 106 Z" fill="#f39bb5" stroke="#6d4752" stroke-width="2.4" stroke-linejoin="round" />
+            <!-- Big held heart -->
+            <g class="mascot-heart-float">
+              <path d="M100 156 C100 156 72 138 72 124 C72 115 84 111 91 119 L100 128 L109 119 C116 111 128 115 128 124 C128 138 100 156 100 156 Z" fill="url(#bigHeart2)" stroke="#6d4752" stroke-width="3" stroke-linejoin="round" />
+              <path d="M84 123 C81 124 80 128 82 131" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
+            </g>
+            <!-- Holding paws -->
+            <circle cx="77" cy="133" r="8" fill="#fff9f6" stroke="#6d4752" stroke-width="2.7" />
+            <circle cx="123" cy="133" r="8" fill="#fff9f6" stroke="#6d4752" stroke-width="2.7" />
+            <!-- Floating mini sparkles -->
+            <path d="M36 90 L38 96 L44 98 L38 100 L36 106 L34 100 L28 98 L34 96 Z" fill="#f8a7c2" class="mascot-heart-float" />
+            <path d="M164 82 L166 87 L171 89 L166 91 L164 96 L162 91 L157 89 L162 87 Z" fill="#f9b5a6" class="mascot-heart-float" />
+          </svg>
+        </div>
+
+        <h2 class="headline">ขอบคุณที่ให้โอกาสนะ <span class="heart-grad">♡</span></h2>
+        <p class="subtitle" style="margin-bottom: 10px;">
+          ดีใจจังที่พี่มิ๊กเปิดโอกาสให้เด็กคนนี้สักที
+        </p>
+
+        <div class="invite-box">
+          <!-- Mini Cupcake Bunny Mascot -->
+          <svg class="invite-mini-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="น้องกระต่ายกับคัพเค้ก">
+            <circle cx="40" cy="40" r="37" fill="#fff7fa" stroke="#f4c7d7" stroke-width="1.8" />
+            <!-- Mini ears -->
+            <ellipse cx="29" cy="22" rx="6" ry="12" transform="rotate(-14 29 22)" fill="#ffc9da" stroke="#6d4752" stroke-width="2.2" />
+            <ellipse cx="51" cy="22" rx="6" ry="12" transform="rotate(14 51 22)" fill="#ffc9da" stroke="#6d4752" stroke-width="2.2" />
+            <!-- Head -->
+            <ellipse cx="40" cy="36" rx="18" ry="16" fill="#ffc9da" stroke="#6d4752" stroke-width="2.2" />
+            <ellipse cx="40" cy="38" rx="13" ry="11" fill="#fffaf7" />
+            <circle cx="34.5" cy="37" r="2" fill="#4f333b" />
+            <circle cx="45.5" cy="37" r="2" fill="#4f333b" />
+            <ellipse cx="31" cy="41" rx="3" ry="1.8" fill="#ffb1c9" opacity="0.8" />
+            <ellipse cx="49" cy="41" rx="3" ry="1.8" fill="#ffb1c9" opacity="0.8" />
+            <path d="M37 42 Q40 45 43 42" stroke="#6d4752" stroke-width="1.8" stroke-linecap="round" fill="none" />
+            <!-- Cute Cupcake -->
+            <path d="M29 56 L51 56 L48 69 C48 70 32 70 32 69 Z" fill="#f8d2b2" stroke="#6d4752" stroke-width="2" stroke-linejoin="round" />
+            <path d="M35 56 L36 69 M40 56 L40 69 M45 56 L44 69" stroke="#e2a882" stroke-width="1.3" />
+            <path d="M27 56 C27 49 33 47 40 47 C47 47 53 49 53 56 C53 58 27 58 27 56 Z" fill="#ffbdd4" stroke="#6d4752" stroke-width="2" />
+            <circle cx="40" cy="46" r="3.2" fill="#eb6c8f" stroke="#6d4752" stroke-width="1.8" />
+            <circle cx="39" cy="45" r="0.9" fill="#ffffff" />
+          </svg>
+          <div class="invite-copy">
+            <strong>ขอชวนพี่ไปกินขนมสักมื้อนะ</strong>
+            <span>หนูเลี้ยงเอง ♡</span>
+          </div>
+        </div>
+
+        <p class="success-caption">แคปหน้าจอนี้ส่งกลับมาบอกหนูด้วยนะ ♡</p>
+      </div>
+    </section>
+
+    <button type="button" class="reset-link" id="resetBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>ดูอีกครั้ง</span>
+    </button>
+  </main>
+
+  <script>
+    (function () {
+      const ambientHearts = document.getElementById("ambientHearts");
+      const askView = document.getElementById("askView");
+      const successView = document.getElementById("successView");
+      const askMascot = document.getElementById("askMascot");
+      const buttonArena = document.getElementById("buttonArena");
+      const btnRow = document.getElementById("btnRow");
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const teaserText = document.getElementById("teaserText");
+      const resetBtn = document.getElementById("resetBtn");
+      const canvas = document.getElementById("heartCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const teasers = [
+        "อ้าว กดพลาดหรือเปล่าน้า",
+        "ปุ่มนั้นมันขี้เขิน กดไม่ได้หรอก~",
+        "ลองกดอีกฝั่งดูสิ น่ารักกว่าเยอะเลย",
+        "แน่ใจเหรอคะ ให้โอกาสหนูอีกนิดน้า",
+        "หนีเก่งขนาดนี้ กดให้จีบเถอะพี่มิ๊ก ♡"
+      ];
+
+      let dodgeCount = 0;
+      let yesScale = 1;
+      let noScale = 1;
+      let lastPointerDodge = 0;
+      let hearts = [];
+      let rafId = null;
+      const SAFE_MARGIN = 12;
+
+      /* Populate subtle floating background hearts */
+      function initAmbientHearts() {
+        const glyphs = ["♡", "♥", "❤"];
+        const colors = ["#f2a2bc", "#f7b5a6", "#e6b3e0", "#f498b8"];
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement("span");
+          el.className = "ambient-heart";
+          el.textContent = glyphs[i % glyphs.length];
+          el.style.left = Math.random() * 96 + 2 + "%";
+          el.style.fontSize = 12 + Math.random() * 14 + "px";
+          el.style.color = colors[i % colors.length];
+          el.style.animationDuration = 12 + Math.random() * 12 + "s";
+          el.style.animationDelay = -Math.random() * 18 + "s";
+          ambientHearts.appendChild(el);
+        }
+      }
+
+      /* Resize celebration canvas */
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      /* Strictly clamp runaway button inside arena */
+      function clampNoButton() {
+        if (!noBtn.classList.contains("dodging")) return;
+        const arenaRect = buttonArena.getBoundingClientRect();
+        const btnW = noBtn.offsetWidth * noScale;
+        const btnH = noBtn.offsetHeight * noScale;
+        const rawW = noBtn.offsetWidth;
+        const rawH = noBtn.offsetHeight;
+
+        const insetX = (rawW - btnW) / 2;
+        const insetY = (rawH - btnH) / 2;
+
+        const minX = SAFE_MARGIN - insetX;
+        const maxX = Math.max(minX, arenaRect.width - SAFE_MARGIN - (rawW - insetX));
+        const minY = SAFE_MARGIN - insetY;
+        const maxY = Math.max(minY, arenaRect.height - SAFE_MARGIN - (rawH - insetY));
+
+        let curLeft = parseFloat(noBtn.style.left);
+        let curTop = parseFloat(noBtn.style.top);
+        if (Number.isNaN(curLeft)) curLeft = minX;
+        if (Number.isNaN(curTop)) curTop = minY;
+
+        curLeft = Math.min(Math.max(curLeft, minX), maxX);
+        curTop = Math.min(Math.max(curTop, minY), maxY);
+        noBtn.style.left = curLeft + "px";
+        noBtn.style.top = curTop + "px";
+      }
+
+      /* Compute collision-free runaway position strictly inside arena */
+      function moveNoButton() {
+        const now = Date.now();
+        if (now - lastPointerDodge < 120) return;
+        lastPointerDodge = now;
+
+        const arenaRect = buttonArena.getBoundingClientRect();
+        const yesRect = yesBtn.getBoundingClientRect();
+
+        /* First dodge: lock current position cleanly before animating away */
+        if (!noBtn.classList.contains("dodging")) {
+          const currentNoRect = noBtn.getBoundingClientRect();
+          noBtn.style.left = (currentNoRect.left - arenaRect.left) + "px";
+          noBtn.style.top = (currentNoRect.top - arenaRect.top) + "px";
+          noBtn.classList.add("dodging");
+        }
+
+        dodgeCount += 1;
+        yesScale = Math.min(1.16, 1 + dodgeCount * 0.03);
+        noScale = Math.max(0.84, 1 - dodgeCount * 0.025);
+        yesBtn.style.setProperty("--yes-scale", yesScale.toFixed(3));
+        noBtn.style.setProperty("--no-scale", noScale.toFixed(3));
+
+        const rawW = noBtn.offsetWidth;
+        const rawH = noBtn.offsetHeight;
+        const scaledW = rawW * noScale;
+        const scaledH = rawH * noScale;
+        const insetX = (rawW - scaledW) / 2;
+        const insetY = (rawH - scaledH) / 2;
+
+        const minX = SAFE_MARGIN - insetX;
+        const maxX = Math.max(minX, arenaRect.width - SAFE_MARGIN - (rawW - insetX));
+        const minY = SAFE_MARGIN - insetY;
+        const maxY = Math.max(minY, arenaRect.height - SAFE_MARGIN - (rawH - insetY));
+
+        /* Convert Yes button bounds relative to arena with extra safety gap */
+        const yesLeft = (yesRect.left - arenaRect.left) - 10;
+        const yesRight = (yesRect.right - arenaRect.left) + 10;
+        const yesTop = (yesRect.top - arenaRect.top) - 10;
+        const yesBottom = (yesRect.bottom - arenaRect.top) + 10;
+
+        const prevLeft = parseFloat(noBtn.style.left) || 0;
+        const prevTop = parseFloat(noBtn.style.top) || 0;
+
+        let chosenX = minX;
+        let chosenY = minY;
+        let found = false;
+
+        for (let i = 0; i < 45; i++) {
+          const candX = minX + Math.random() * Math.max(1, maxX - minX);
+          const candY = minY + Math.random() * Math.max(1, maxY - minY);
+
+          const candLeft = candX + insetX;
+          const candRight = candLeft + scaledW;
+          const candTop = candY + insetY;
+          const candBottom = candTop + scaledH;
+
+          const overlapsYes =
+            candLeft < yesRight &&
+            candRight > yesLeft &&
+            candTop < yesBottom &&
+            candBottom > yesTop;
+
+          const distMoved = Math.hypot(candX - prevLeft, candY - prevTop);
+          if (!overlapsYes && distMoved > 38) {
+            chosenX = candX;
+            chosenY = candY;
+            found = true;
+            break;
+          }
+        }
+
+        /* Deterministic corner fallback strictly inside safe arena bounds */
+        if (!found) {
+          const corners = [
+            { x: minX, y: minY },
+            { x: maxX, y: minY },
+            { x: minX, y: maxY },
+            { x: maxX, y: maxY }
+          ];
+          corners.sort((a, b) => {
+            const da = Math.hypot(a.x - prevLeft, a.y - prevTop);
+            const db = Math.hypot(b.x - prevLeft, b.y - prevTop);
+            return db - da;
+          });
+          chosenX = corners[0].x;
+          chosenY = corners[0].y;
+        }
+
+        requestAnimationFrame(() => {
+          noBtn.style.left = Math.min(Math.max(chosenX, minX), maxX) + "px";
+          noBtn.style.top = Math.min(Math.max(chosenY, minY), maxY) + "px";
+          clampNoButton();
+        });
+
+        /* Update teaser message */
+        const msg = teasers[(dodgeCount - 1) % teasers.length];
+        teaserText.classList.remove("visible");
+        void teaserText.offsetWidth;
+        teaserText.textContent = msg;
+        teaserText.classList.add("visible");
+
+        /* Shy wiggle on mascot */
+        askMascot.classList.remove("shy-wiggle");
+        void askMascot.offsetWidth;
+        askMascot.classList.add("shy-wiggle");
+      }
+
+      /* Draw a smooth heart path on canvas */
+      function drawHeart(x, y, size, rotation, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size / 14;
+        ctx.moveTo(0, 4 * s);
+        ctx.bezierCurveTo(-12 * s, -4 * s, -12 * s, -14 * s, 0, -6 * s);
+        ctx.bezierCurveTo(12 * s, -14 * s, 12 * s, -4 * s, 0, 4 * s);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function launchHeartBurst() {
+        const colors = ["#ff9bb8", "#f7a296", "#df6595", "#e7b3e6", "#ffd0df", "#f47da5"];
+        const originX = window.innerWidth / 2;
+        const originY = window.innerHeight / 2;
+
+        for (let i = 0; i < 68; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3.2 + Math.random() * 8.5;
+          hearts.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.6,
+            size: 10 + Math.random() * 14,
+            rotation: (Math.random() - 0.5) * 0.9,
+            vRot: (Math.random() - 0.5) * 0.08,
+            color: colors[i % colors.length],
+            alpha: 1,
+            gravity: 0.14 + Math.random() * 0.08,
+            decay: 0.008 + Math.random() * 0.006
+          });
+        }
+
+        if (!rafId) animateHearts();
+      }
+
+      function animateHearts() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        hearts = hearts.filter((h) => h.alpha > 0.02);
+
+        for (const h of hearts) {
+          h.x += h.vx;
+          h.y += h.vy;
+          h.vy += h.gravity;
+          h.vx *= 0.985;
+          h.rotation += h.vRot;
+          h.alpha -= h.decay;
+          drawHeart(h.x, h.y, h.size, h.rotation, h.color, h.alpha);
+        }
+
+        if (hearts.length > 0) {
+          rafId = requestAnimationFrame(animateHearts);
+        } else {
+          rafId = null;
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+
+      /* Tap-to-pop hearts on Success Card */
+      function spawnPopHearts(x, y) {
+        const colors = ["#ef7ea5", "#f6a296", "#c97ab8", "#ff9ebb"];
+        const count = 4;
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("span");
+          el.className = "pop-heart";
+          el.textContent = i % 2 === 0 ? "♥" : "♡";
+          el.style.left = x + "px";
+          el.style.top = y + "px";
+          el.style.color = colors[Math.floor(Math.random() * colors.length)];
+          el.style.setProperty("--dx", (Math.random() - 0.5) * 90 + "px");
+          el.style.setProperty("--rot", (Math.random() - 0.5) * 42 + "deg");
+          el.style.fontSize = 16 + Math.random() * 14 + "px";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 920);
+        }
+      }
+
+      /* Event bindings */
+      noBtn.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") moveNoButton();
+      });
+
+      noBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        moveNoButton();
+      }, { passive: false });
+
+      noBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        moveNoButton();
+      });
+
+      yesBtn.addEventListener("click", () => {
+        launchHeartBurst();
+        askView.classList.add("hidden");
+        askView.classList.remove("fade-in");
+        successView.classList.remove("hidden");
+        successView.classList.add("fade-in");
+      });
+
+      successView.addEventListener("click", (e) => {
+        spawnPopHearts(e.clientX, e.clientY);
+      });
+
+      resetBtn.addEventListener("click", () => {
+        dodgeCount = 0;
+        yesScale = 1;
+        noScale = 1;
+        yesBtn.style.setProperty("--yes-scale", "1");
+        noBtn.style.setProperty("--no-scale", "1");
+        noBtn.classList.remove("dodging");
+        noBtn.style.left = "";
+        noBtn.style.top = "";
+        teaserText.classList.remove("visible");
+        teaserText.textContent = "";
+
+        successView.classList.add("hidden");
+        successView.classList.remove("fade-in");
+        askView.classList.remove("hidden");
+        void askView.offsetWidth;
+        askView.classList.add("fade-in");
+      });
+
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        clampNoButton();
+      });
+
+      initAmbientHearts();
+      resizeCanvas();
+    })();
+  </script>
+</body>
+</html>
